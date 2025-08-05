@@ -1,0 +1,266 @@
+
+# NexaSkill Gaming Platform - Local Setup Guide
+
+## 📋 Prerequisites
+Before setting up the project locally, ensure you have the following installed:
+
+1. **Node.js** (version 18 or higher)
+   - Download from: https://nodejs.org/
+   - Verify installation: `node --version`
+
+2. **npm** or **yarn** package manager
+   - npm comes with Node.js
+   - For yarn: `npm install -g yarn`
+
+3. **Git** for version control
+   - Download from: https://git-scm.com/
+
+## 🚀 Step-by-Step Setup Instructions
+
+### Step 1: Clone the Repository
+```bash
+git clone <your-repository-url>
+cd nexaskill-gaming-platform
+```
+
+### Step 2: Install Dependencies
+```bash
+# Using npm
+npm install
+
+# OR using yarn
+yarn install
+```
+
+### Step 3: Environment Setup
+Create a `.env.local` file in the project root (if needed for future API integrations):
+```bash
+touch .env.local
+```
+
+### Step 4: Start Development Server
+```bash
+# Using npm
+npm run dev
+
+# OR using yarn
+yarn dev
+```
+
+The application will be available at: `http://localhost:5173`
+
+## 🔧 Project Structure Overview
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ui/             # Shadcn/ui components
+│   ├── layout/         # Layout components (Navbar, Sidebar, etc.)
+│   ├── friends/        # Friend-related components
+│   ├── notifications/  # Notification components
+│   └── ...
+├── pages/              # Page components (routing)
+├── context/            # React Context providers
+├── hooks/              # Custom React hooks
+├── lib/                # Utility functions
+└── types/              # TypeScript type definitions
+```
+
+## 🌐 API Integration Points
+
+### Current Status: Frontend-Only Demo
+The current application is a frontend demonstration with mock data. Here's where to add real API integrations:
+
+### 1. Authentication APIs
+**Location**: `src/context/UserContext.tsx`
+```typescript
+// Replace mock login function with real API calls
+const login = async (credentials) => {
+  // Add your authentication API endpoint here
+  const response = await fetch('YOUR_AUTH_API_ENDPOINT/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(credentials)
+  });
+  // Handle response...
+};
+```
+
+### 2. Real-time Chat/WebSocket
+**Location**: `src/hooks/useWebSocket.tsx`
+```typescript
+// Replace mock WebSocket with real connection
+const connect = useCallback(() => {
+  // Replace with your WebSocket server URL
+  const ws = new WebSocket('wss://your-websocket-server.com');
+  // Handle connection logic...
+}, []);
+```
+
+### 3. User Data & Profiles
+**Location**: `src/pages/Profile.tsx` and `src/context/UserContext.tsx`
+```typescript
+// Add API calls for user data
+const fetchUserProfile = async (userId) => {
+  const response = await fetch(`YOUR_API_BASE_URL/users/${userId}`);
+  return response.json();
+};
+```
+
+### 4. Friends & Social Features
+**Location**: `src/pages/Friends.tsx`
+```typescript
+// Add friend-related API calls
+const fetchFriends = async () => {
+  const response = await fetch('YOUR_API_BASE_URL/friends');
+  return response.json();
+};
+```
+
+### 5. Posts & Content
+**Location**: `src/pages/CreatePost.tsx` and home feed
+```typescript
+// Add post creation and fetching APIs
+const createPost = async (postData) => {
+  const response = await fetch('YOUR_API_BASE_URL/posts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(postData)
+  });
+  return response.json();
+};
+```
+
+### 6. Notifications
+**Location**: `src/context/NotificationContext.tsx`
+```typescript
+// Add real-time notification APIs
+const fetchNotifications = async () => {
+  const response = await fetch('YOUR_API_BASE_URL/notifications');
+  return response.json();
+};
+```
+
+## 🔑 Required API Endpoints
+
+To make this application fully functional, you'll need these backend endpoints:
+
+### Authentication
+- `POST /auth/login` - User login
+- `POST /auth/register` - User registration  
+- `POST /auth/logout` - User logout
+- `GET /auth/me` - Get current user info
+
+### Users
+- `GET /users/:id` - Get user profile
+- `PUT /users/:id` - Update user profile
+- `GET /users/search` - Search users
+
+### Friends/Social
+- `GET /friends` - Get user's friends
+- `POST /friends/request` - Send friend request
+- `PUT /friends/:id/accept` - Accept friend request
+- `DELETE /friends/:id` - Remove friend
+
+### Posts/Content
+- `GET /posts` - Get feed posts
+- `POST /posts` - Create new post
+- `PUT /posts/:id` - Update post
+- `DELETE /posts/:id` - Delete post
+
+### Chat/Messaging
+- `GET /chats` - Get user's chats
+- `POST /chats` - Create new chat
+- `GET /chats/:id/messages` - Get chat messages
+- `POST /chats/:id/messages` - Send message
+
+### Notifications
+- `GET /notifications` - Get user notifications
+- `PUT /notifications/:id/read` - Mark as read
+- `DELETE /notifications/:id` - Delete notification
+
+## 🛠️ Recommended Backend Technologies
+
+1. **Node.js + Express.js** - For REST API
+2. **Socket.io** - For real-time features (chat, notifications)
+3. **MongoDB/PostgreSQL** - For database
+4. **JWT** - For authentication
+5. **Cloudinary/AWS S3** - For image/video uploads
+
+## 🎮 Gaming Features Integration
+
+### Future Enhancement Areas:
+1. **Game Library Integration** (Steam API, Epic Games, etc.)
+2. **Achievement System** with real gaming platform connections
+3. **Live Streaming Integration** (Twitch, YouTube Gaming APIs)
+4. **Game Statistics** from various gaming platforms
+5. **Tournament Management** system
+
+## 🐛 Troubleshooting
+
+### Common Issues:
+
+1. **Port Already in Use**
+   ```bash
+   # Kill process on port 5173
+   sudo lsof -t -i:5173 | xargs kill
+   ```
+
+2. **Dependencies Issues**
+   ```bash
+   # Clear npm cache
+   npm cache clean --force
+   
+   # Remove node_modules and reinstall
+   rm -rf node_modules package-lock.json
+   npm install
+   ```
+
+3. **Build Errors**
+   ```bash
+   # Check for TypeScript errors
+   npm run type-check
+   
+   # Build the project
+   npm run build
+   ```
+
+## 📦 Production Deployment
+
+### Build for Production
+```bash
+npm run build
+```
+
+### Deploy Options:
+1. **Vercel** (Recommended for this stack)
+2. **Netlify** 
+3. **AWS S3 + CloudFront**
+4. **Digital Ocean App Platform**
+
+## 🔄 Development Workflow
+
+1. **Feature Development**: Create feature branches
+2. **Code Quality**: Use ESLint and Prettier (already configured)
+3. **Testing**: Add tests using Vitest (recommended)
+4. **Version Control**: Use conventional commits
+
+## 📞 Support & Resources
+
+- **React Documentation**: https://react.dev/
+- **Vite Documentation**: https://vitejs.dev/
+- **Tailwind CSS**: https://tailwindcss.com/
+- **Shadcn/ui**: https://ui.shadcn.com/
+
+---
+
+## 🎯 Next Steps After Setup
+
+1. Set up your backend API server
+2. Replace mock data with real API calls
+3. Implement authentication flow
+4. Add real-time WebSocket connections
+5. Set up file upload capabilities
+6. Implement gaming platform integrations
+
+Happy coding! 🚀🎮

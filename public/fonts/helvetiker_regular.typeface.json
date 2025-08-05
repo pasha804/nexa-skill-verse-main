@@ -1,0 +1,22 @@
+
+{
+  "glyphs": {},
+  "familyName": "helvetiker",
+  "ascender": 1000,
+  "descender": -200,
+  "underlinePosition": -125,
+  "underlineThickness": 50,
+  "boundingBox": {
+    "yMin": -200,
+    "xMin": 0,
+    "yMax": 1000,
+    "xMax": 1000
+  },
+  "resolution": 1000,
+  "original_font_information": {
+    "format": 0,
+    "copyright": "",
+    "fontFamily": "helvetiker",
+    "fontSubfamily": "Regular"
+  }
+}

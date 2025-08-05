@@ -1,0 +1,260 @@
+
+/* Gaming-themed floating animations with enhanced effects */
+@keyframes float-slow {
+  0% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+  33% {
+    transform: translateY(-8px) rotateZ(1deg);
+  }
+  66% {
+    transform: translateY(-4px) rotateZ(-0.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+}
+
+@keyframes float-medium {
+  0% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotateZ(2deg);
+  }
+  100% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+}
+
+@keyframes float-fast {
+  0% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotateZ(-1deg);
+  }
+  100% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+}
+
+/* Gaming-themed glow pulse animations */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 5px rgba(0, 255, 255, 0.4),
+      0 0 10px rgba(0, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 20px rgba(0, 255, 255, 0.8),
+      0 0 30px rgba(0, 255, 255, 0.6),
+      0 0 40px rgba(0, 255, 255, 0.4);
+  }
+}
+
+/* Electric current effect animation */
+@keyframes electric-current {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Matrix-style text reveal animation */
+@keyframes text-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0);
+  }
+  50% {
+    opacity: 0.7;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+  }
+}
+
+/* Gaming console loading animation */
+@keyframes console-loading {
+  0% {
+    content: "Loading";
+  }
+  25% {
+    content: "Loading.";
+  }
+  50% {
+    content: "Loading..";
+  }
+  75% {
+    content: "Loading...";
+  }
+  100% {
+    content: "Loading";
+  }
+}
+
+/* Holographic shimmer effect */
+@keyframes holographic-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Gaming button press animation */
+@keyframes button-press {
+  0% {
+    transform: scale(1) translateY(0);
+    box-shadow: 0 4px 8px rgba(0, 255, 255, 0.3);
+  }
+  50% {
+    transform: scale(0.98) translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 255, 255, 0.5);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    box-shadow: 0 4px 8px rgba(0, 255, 255, 0.3);
+  }
+}
+
+/* Neon border animation */
+@keyframes neon-border {
+  0%, 100% {
+    border-color: rgba(0, 255, 255, 0.8);
+    box-shadow: 
+      0 0 5px rgba(0, 255, 255, 0.6),
+      inset 0 0 5px rgba(0, 255, 255, 0.2);
+  }
+  50% {
+    border-color: rgba(57, 255, 20, 0.8);
+    box-shadow: 
+      0 0 15px rgba(57, 255, 20, 0.6),
+      inset 0 0 10px rgba(57, 255, 20, 0.2);
+  }
+}
+
+/* Gaming HUD scanning effect */
+@keyframes hud-scan {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Utility classes for gaming animations */
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 6s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 4s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.animate-electric-current {
+  background: linear-gradient(90deg, 
+    rgba(0, 255, 255, 0.8) 0%, 
+    rgba(57, 255, 20, 0.8) 50%, 
+    rgba(0, 255, 255, 0.8) 100%);
+  background-size: 200% 200%;
+  animation: electric-current 2s linear infinite;
+}
+
+.animate-text-reveal {
+  animation: text-reveal 0.8s ease-out forwards;
+}
+
+.animate-console-loading::after {
+  content: "Loading";
+  animation: console-loading 1.5s linear infinite;
+}
+
+.animate-holographic-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: holographic-shimmer 2s linear infinite;
+}
+
+.animate-button-press:active {
+  animation: button-press 0.1s ease-out;
+}
+
+.animate-neon-border {
+  animation: neon-border 2s ease-in-out infinite;
+}
+
+.animate-hud-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-hud-scan::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 255, 255, 0.8) 50%, 
+    transparent 100%);
+  animation: hud-scan 3s linear infinite;
+}
+
+/* Gaming-themed delayed animations for staggered effects */
+.animate-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+
+.animate-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.animate-delay-700 {
+  animation-delay: 0.7s;
+}
+
+.animate-delay-1000 {
+  animation-delay: 1s;
+}
